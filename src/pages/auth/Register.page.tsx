@@ -1,24 +1,26 @@
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { useAuth } from "reactfire";
-
-const RegisterPage = () => {
-  const auth = useAuth();
-  const handleClickGoogle = async () => {
-    try {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-      console.log("User signed wint Google  in Sucessfully");
-    } catch (e) {
-      console.error("Error sign wit Google", e);
-    }
-  };
+import { Button } from "@/components/ui/button";
+import { useAuthActions } from "../../hooks/use-auth-actions";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+const Registerpage = () => {
+  const { LoginwithGoogle } = useAuthActions();
   return (
-    <>
-      <div>
-        <h1>Register</h1>
-        <button onClick={handleClickGoogle}>click on me</button>
-      </div>
-    </>
+    <Card>
+      <CardHeader>
+        <CardTitle>login</CardTitle>
+        <CardDescription> login with google or Email</CardDescription>
+      </CardHeader>
+      <CardContent>...</CardContent>
+      <CardFooter>
+        <Button onClick={LoginwithGoogle}>sign in with google</Button>
+      </CardFooter>
+    </Card>
   );
 };
-export default RegisterPage;
+export default Registerpage;
