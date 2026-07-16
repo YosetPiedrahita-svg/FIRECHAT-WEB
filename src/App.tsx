@@ -11,6 +11,7 @@ import RootLayout from "./pages/Root.layout";
 import PublicLayout from "./pages/public/Public.layout";
 import AuthLayout from "./pages/auth/Auth.layout";
 import AdminLayout from "./pages/admin/Admin.layout";
+import TaskPage from "./pages/admin/Task.page";
 
 const App = () => {
   return (
@@ -34,6 +35,7 @@ const App = () => {
             <Route index element={<DashboardPage />}></Route>
             <Route path="Profile" element={<ProfilePage />}></Route>
             <Route path="Chat" element={<ChatPage />}></Route>
+            <Route path="Tasks" element={<TaskPage />}></Route>
           </Route>
         </Route>
       </Routes>

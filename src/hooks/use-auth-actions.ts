@@ -39,6 +39,7 @@ export const useAuthActions = () => {
           displayName: data.displayName,
         });
         console.log(`Name inicialited  ${data.displayName}`);
+        await currentUser.user.reload();
       }
       console.log(`User ${data.displayName} created`);
       return { success: true, error: null };
